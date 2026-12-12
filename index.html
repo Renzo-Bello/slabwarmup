@@ -134,7 +134,8 @@ button{font-family:inherit;color:inherit;touch-action:manipulation;}
 .phase-t{font-size:14px;font-weight:600;}
 .phase-s{font-size:11.5px;color:var(--text3);margin-top:2px;}
 .items{display:flex;flex-direction:column;gap:8px;}
-.item{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;cursor:pointer;transition:border-color .25s,background .25s;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0) * 30ms);}
+.item{background:var(--ink2);border:1px solid var(--line);border-radius:14px;transition:border-color .25s,background .25s;animation:fadeUp .4s ease both;animation-delay:calc(var(--i,0) * 30ms);}
+.item-tap{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;padding:12px 13px;cursor:pointer;}
 .item.key{border-color:rgba(201,169,110,0.32);}
 .item-check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink4);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;color:transparent;transition:background .25s,border-color .25s,color .25s;}
 .item-check svg{width:13px;height:13px;}
@@ -302,7 +303,7 @@ mark{background:rgba(201,169,110,0.32);color:var(--text);border-radius:3px;paddi
 .tab.on{color:var(--gold);}
 .tab.on svg{transform:translateY(-1px) scale(1.08);}
 
-.toast{position:fixed;bottom:calc(var(--tabbar-h) + var(--r-safe-bottom) + 18px);left:50%;transform:translateX(-50%) translateY(16px);background:#1E1E1E;border:1px solid var(--gold-line);color:var(--text);font-size:13px;font-weight:500;padding:11px 18px;border-radius:24px;z-index:1100;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
+.toast{z-index:1300!important;position:fixed;bottom:calc(var(--tabbar-h) + var(--r-safe-bottom) + 18px);left:50%;transform:translateX(-50%) translateY(16px);background:#1E1E1E;border:1px solid var(--gold-line);color:var(--text);font-size:13px;font-weight:500;padding:11px 18px;border-radius:24px;z-index:1100;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
 /* ── ENTRENAR AHORA ── */
@@ -383,6 +384,98 @@ mark{background:rgba(201,169,110,0.32);color:var(--text);border-radius:3px;paddi
 @media (prefers-reduced-motion:reduce){
   .go,.go-anim,.go-ready-num,.go-ring.warn .go-time,.go-start::after{animation:none!important;transition:none!important;}
 }
+
+/* ── VIDEOS ── */
+.vchip{display:flex;align-items:center;gap:10px;width:calc(100% - 62px);margin:-3px 13px 12px 49px;padding:5px 10px 5px 5px;background:rgba(255,255,255,0.035);border:1px solid var(--line);border-radius:11px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s,opacity .25s;}
+.vchip:active{background:var(--gold-glow);border-color:var(--gold-line);}
+.item.done .vchip{opacity:0.5;}
+.vchip-img{position:relative;width:66px;height:40px;border-radius:7px;overflow:hidden;flex-shrink:0;background:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:19px;}
+.vchip-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.vchip-img i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.25);color:#fff;}
+.vchip-img i svg{width:15px;height:15px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));}
+.vchip.calc .vchip-img{background:var(--gold-glow);}
+.vchip-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3;}
+.vchip-txt b{font-size:12px;font-weight:600;color:var(--gold);}
+.vchip-txt small{font-size:10.5px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rx-thumb{position:relative;width:78px;height:56px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--ink3);border:1px solid var(--line);}
+.rx-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.rx-thumb b{position:absolute;left:4px;top:4px;min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:rgba(10,10,10,0.85);color:#7DC497;font-size:10.5px;display:flex;align-items:center;justify-content:center;}
+.rx-thumb i{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;background:rgba(201,169,110,0.95);color:#0A0A0A;display:flex;align-items:center;justify-content:center;}
+.rx-thumb i svg{width:9px;height:9px;margin-left:1px;}
+.lite{position:relative;display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;margin-bottom:12px;padding:0;}
+.lite img{width:100%;height:100%;object-fit:cover;display:block;opacity:0.85;}
+.lite-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(201,169,110,0.96);color:#0A0A0A;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,0.5);}
+.lite-play svg{width:22px;height:22px;margin-left:3px;}
+.lite-meta{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,0.82));font-size:11.5px;color:#fff;text-align:left;}
+.vid{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,0.74);opacity:0;transition:opacity .25s;}
+.vid.show{opacity:1;}
+.vid[hidden]{display:none;}
+.vid-card{width:100%;max-width:560px;background:#121212;border:1px solid var(--gold-line);border-bottom:none;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + var(--r-safe-bottom));transform:translateY(40px);transition:transform .3s cubic-bezier(.3,.7,.3,1);}
+.vid.show .vid-card{transform:none;}
+@media (min-width:600px){ .vid{align-items:center;} .vid-card{border-radius:22px;border-bottom:1px solid var(--gold-line);} }
+.vid-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.vid-title{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:700;line-height:1.1;margin-top:4px;}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vid-tip{font-size:12.5px;color:var(--gold);line-height:1.5;margin-top:10px;}
+.vid-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:11.5px;color:var(--text3);}
+.vid-foot a{color:var(--gold);text-decoration:none;white-space:nowrap;font-weight:500;}
+.vid-btn{display:block;width:100%;margin-top:14px;height:50px;border-radius:14px;border:none;background:var(--gold);color:#0A0A0A;font-size:15px;font-weight:600;cursor:pointer;}
+.go-vid{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:6px 15px 6px 6px;border-radius:999px;border:1px solid var(--gold-line);background:rgba(201,169,110,0.09);color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0;}
+.go-vid img{width:42px;height:28px;border-radius:6px;object-fit:cover;}
+.go-ring{width:min(66vw,32vh,250px);margin:16px auto 12px;}
+.go-ctrl{margin-top:16px;}
+
+/* ── CALCULADORA ── */
+.calc{margin-top:18px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:18px;scroll-margin-top:76px;transition:border-color .4s,box-shadow .4s;}
+.calc.flash{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,169,110,0.15);}
+.calc-h{display:flex;align-items:center;gap:12px;}
+.calc-ico{width:44px;height:44px;border-radius:13px;background:var(--gold-glow);border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.calc-t{font-size:15.5px;font-weight:600;}
+.calc-s{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.45;}
+.calc-label{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--text3);margin:16px 0 8px;}
+.calc-in{display:flex;align-items:center;gap:8px;}
+.calc-step{width:52px;height:54px;border-radius:13px;border:1px solid var(--line);background:var(--ink2);color:var(--text);font-size:22px;cursor:pointer;flex-shrink:0;}
+.calc-step:active{background:var(--gold-glow);}
+.calc-field{flex:1;position:relative;}
+.calc-field input{width:100%;height:54px;border-radius:13px;border:1px solid var(--gold-dim);background:var(--ink2);color:var(--text);font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;text-align:center;outline:none;-moz-appearance:textfield;appearance:textfield;padding:0 36px 0 12px;}
+.calc-field input:focus{border-color:var(--gold);}
+.calc-field input::-webkit-outer-spin-button,.calc-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.calc-field span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text3);pointer-events:none;}
+.seg.two{grid-template-columns:1fr 1fr;}
+.seg.two .seg-pill{width:calc((100% - 8px)/2);}
+.ramp{margin-top:14px;display:flex;flex-direction:column;gap:6px;}
+.ramp-row{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;animation:fadeUp .3s ease both;}
+.ramp-row.work{border-color:var(--gold-dim);background:linear-gradient(160deg,rgba(201,169,110,0.13),rgba(201,169,110,0.03));}
+.ramp-pct{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.3px;}
+.ramp-row.work .ramp-pct{color:var(--gold);}
+.ramp-kg{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;line-height:1;}
+.ramp-kg small{font-family:'Outfit',sans-serif;font-size:12px;color:var(--text3);font-weight:400;margin-left:3px;}
+.ramp-plates{display:block;font-size:11px;color:var(--text3);margin-top:4px;}
+.ramp-reps{font-size:14px;font-weight:600;color:var(--text);text-align:right;}
+.ramp-reps small{display:block;font-size:10.5px;color:var(--text3);font-weight:400;margin-top:2px;}
+.calc-note{font-size:11.5px;color:var(--text3);line-height:1.55;margin-top:12px;}
+.faq-cta{display:inline-flex;align-items:center;gap:8px;margin:0 16px 16px;padding:9px 14px;border-radius:10px;border:1px solid var(--gold-line);background:var(--gold-glow);color:var(--gold);font-size:12.5px;font-weight:600;cursor:pointer;}
+
+/* ── SEGUIMIENTO DEL DOLOR ── */
+.pain{border:1px solid var(--line);border-radius:16px;background:var(--ink2);padding:14px;}
+.pain-q{font-size:13px;font-weight:600;}
+.pain-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:10px;width:100%;}
+.pain-scale button{height:40px;border-radius:9px;border:1px solid transparent;background:var(--pc-bg);color:var(--pc);font-size:13px;font-weight:600;cursor:pointer;padding:0;transition:transform .12s,background .2s,color .2s;}
+.pain-scale button.on{background:var(--pc);color:#0A0A0A;transform:scale(1.08);}
+.pain-scale button:active{transform:scale(0.9);}
+.pain-legend{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:6px;}
+.pain-msg{margin-top:12px;font-size:12.5px;line-height:1.55;color:var(--text2);border-left:3px solid var(--pc,var(--gold));padding:9px 11px;background:rgba(255,255,255,0.03);border-radius:0 10px 10px 0;text-align:left;}
+.pain-msg b{color:var(--pc,var(--gold));font-weight:600;}
+.pain-chart{margin-top:14px;}
+.pain-chart svg{width:100%;height:auto;display:block;overflow:visible;}
+.pain-trend{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:11.5px;color:var(--text3);}
+.pain-trend b{font-weight:600;text-align:right;}
+.pain-share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;height:46px;border-radius:12px;border:1px solid rgba(90,158,114,0.5);background:var(--green-bg);color:#7DC497;font-size:13.5px;font-weight:600;cursor:pointer;}
+.pain-share svg{width:17px;height:17px;}
+.go-pain{width:100%;max-width:380px;margin:4px 0 16px;}
+.go-pain .pain-msg{font-size:12px;}
+@media (max-height:720px){ .go-check{width:68px;height:68px;margin:0 0 10px;} .go-stats{margin:12px 0 4px;} .go-saved{margin:6px 0 10px;} .go-pain{margin:0 0 12px;} .go-pain .pain-scale button{height:36px;} }
 .go-reps.sm{font-size:clamp(24px,7.4vw,30px);line-height:1.12;}
 .go-extra{font-size:11.5px;color:var(--gold);margin-top:8px;letter-spacing:0.3px;}
 @media (prefers-reduced-motion:reduce){
@@ -409,7 +502,7 @@ mark{background:rgba(201,169,110,0.32);color:var(--text);border-radius:3px;paddi
   <div class="hero">
     <div class="hero-eyebrow">SLAB | Asesorías personalizadas</div>
     <h1 class="hero-h">Calienta <em>bien</em>,<br>entrena mejor</h1>
-    <p class="hero-p">Elige qué entrenas, tu nivel y si tienes alguna molestia. Tu calentamiento se arma solo y lo sigues paso a paso.</p>
+    <p class="hero-p">Elige qué entrenas, tu nivel y si tienes alguna molestia. Tu calentamiento se arma solo, con video de cada ejercicio.</p>
   </div>
   <div class="step">
     <div class="step-head"><span class="step-n">1</span><span class="step-t">¿Qué entrenas hoy?</span></div>
@@ -425,6 +518,7 @@ mark{background:rgba(201,169,110,0.32);color:var(--text);border-radius:3px;paddi
     <div class="chips" id="chips-zonas"></div>
   </div>
   <div id="proto"></div>
+  <div id="calc-wrap"></div>
 </section>
 
 <!-- ═══════ LESIONES ═══════ -->
@@ -432,7 +526,7 @@ mark{background:rgba(201,169,110,0.32);color:var(--text);border-radius:3px;paddi
   <div class="hero">
     <div class="hero-eyebrow">Guía de lesiones</div>
     <h1 class="hero-h">¿Dónde te <em>duele</em>?</h1>
-    <p class="hero-p">Toca la zona en el cuerpo, elige tu fase y sigue tu rutina de recuperación paso a paso.</p>
+    <p class="hero-p">Toca la zona en el cuerpo, elige tu fase y sigue tu rutina con videos. Anota tu molestia para ver cómo vas mejorando.</p>
   </div>
   <div class="body-card">
     <div class="body-hint"><i></i>Toca una zona</div>
@@ -553,6 +647,20 @@ mark{background:rgba(201,169,110,0.32);color:var(--text);border-radius:3px;paddi
     </div>
     <div class="go-bars" id="go-bars"></div>
     <div class="go-body" id="go-body"></div>
+  </div>
+</div>
+
+<!-- ═══════ VIDEO DEL EJERCICIO ═══════ -->
+<div class="vid" id="vid" hidden role="dialog" aria-modal="true" aria-label="Video del ejercicio" onclick="if(event.target===this) closeVideo()">
+  <div class="vid-card">
+    <div class="vid-head">
+      <div><div class="eyebrow">Cómo se hace</div><div class="vid-title" id="vid-title"></div></div>
+      <button class="go-icon" onclick="closeVideo()" aria-label="Cerrar video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="vid-frame" id="vid-frame"></div>
+    <div class="vid-tip" id="vid-tip" hidden></div>
+    <div class="vid-foot"><span id="vid-canal"></span><a id="vid-yt" href="https://www.youtube.com" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>
+    <button class="vid-btn" onclick="closeVideo()">Listo</button>
   </div>
 </div>
 
@@ -1097,6 +1205,252 @@ function cleanAlert(t){
   return s.charAt(0).toUpperCase()+s.slice(1);
 }
 
+// ═══════ VIDEOS ═══════
+// Videos de YouTube, de sus autores. Para cambiar uno, reemplaza el id (lo que va después de "v=" en el link de YouTube).
+const VIDEOS = {
+  circulos_brazos:      {id:'YTueIW_xapc', canal:'Your House Fitness', dur:'1:10'},
+  rotacion_hombro:      {id:'5CFMdGwR3Js', canal:'Philippe´s Anatomy', dur:'0:47'},
+  apertura_pecho:       {id:'CcCetSPlYPM', canal:'Gustavo Sanchez', dur:'0:11'},
+  dislocaciones:        {id:'ui1HviYWqHc', canal:'FisioKenko', dur:'0:24'},
+  pushup_rodillas:      {id:'kqK74UFNKsY', canal:'Proet Ejercicio Terapéutico', dur:'0:12'},
+  face_pull:            {id:'w06tVYSLH20', canal:'Paco The Fisio', dur:'0:32'},
+  cat_cow:              {id:'J99uL4J5khE', canal:'Sociedad Española de Reumatología', dur:'1:22'},
+  bird_dog:             {id:'QABW99qPiNM', canal:'Muscle & Motion', dur:'1:19'},
+  rotacion_toracica:    {id:'NhgNGmyWy14', canal:'Proet Ejercicio Terapéutico', dur:'0:13'},
+  circulos_muneca:      {id:'O2s_Sjx0OKk', canal:'trainido', dur:'1:15'},
+  movilidad_codo:       {id:'fyxhqoE0gO4', canal:'trainido', dur:'1:01'},
+  jalon_banda:          {id:'-a4VKu6GxtI', canal:'trainido', dur:'0:57'},
+  remo_banda:           {id:'cRmuo81YQes', canal:'Proet Ejercicio Terapéutico', dur:'0:15'},
+  curl_banda:           {id:'2PbsGMc9iKc', canal:'Proet Ejercicio Terapéutico', dur:'0:19'},
+  superman:             {id:'69BwVQjsM_c', canal:'Ejercita-T Valencia', dur:'0:11'},
+  hip_circles:          {id:'yFi1FDOFXq0', canal:'Juniper Strength & Recovery', dur:'0:49'},
+  sentadilla_profunda:  {id:'KINhoNE0FC4', canal:'Fit Kamp', dur:'0:26'},
+  lunge_lateral:        {id:'c9ntDZvxQKM', canal:'Michael Romero', dur:'0:14'},
+  rotacion_tobillo:     {id:'Wid32C7ghgM', canal:'SIKANA Español', dur:'1:19'},
+  glute_bridge:         {id:'NUFvi-gPojg', canal:'Fisioterapia Osfivel', dur:'0:47'},
+  sentadilla_libre:     {id:'6YPggJ4UEAY', canal:'P4P Workouts', dur:'0:58'},
+  rdl:                  {id:'x7W2BOKWWKs', canal:'Carlos Ruiz', dur:'0:25'},
+  wgs:                  {id:'-CiWQ2IvY34', canal:'Squat University', dur:'0:43'},
+  rotacion_externa_banda:{id:'Apblij6igsE', canal:'Hombro y Codo Chile · Dr. Claudio Moraga', dur:'0:56'},
+  pendular:             {id:'NpAKVhp_QMw', canal:'FisioDual', dur:'1:48'},
+  cross_body:           {id:'dOmT0JCuTZg', canal:'Marcos Sacristán · Fisioterapia a tu alcance', dur:'1:45'},
+  ytw:                  {id:'QdGTI4Lshg4', canal:'The Active Life', dur:'0:31'},
+  excentrico_codo:      {id:'icPOx_2hsow', canal:'Hombro y Codo Chile · Dr. Claudio Moraga', dur:'1:04'},
+  excentrico_muneca:    {id:'r1yrlQyXZuc', canal:'Proet Ejercicio Terapéutico', dur:'0:16'},
+  curl_martillo:        {id:'h-3fDGqhcVg', canal:'Powerbeards', dur:'0:39'},
+  dominada_neutra:      {id:'bopiqkzI12U', canal:'Carlos Ruiz', dur:'0:23'},
+  isometrico_codo:      {id:'KU8k4ZYEhVE', canal:'Hombro y Codo Chile · Dr. Claudio Moraga', dur:'0:55'},
+  pushup_punos:         {id:'owkC5RXmfnU', canal:'Ejercicios en Casa', dur:'0:37'},
+  vendaje_muneca:       {id:'biOH2xgblMg', canal:'The Fisio Program', dur:'1:00'},
+  dead_bug:             {id:'XkTtXA3-IqU', canal:'Proet Ejercicio Terapéutico', dur:'0:16'},
+  tke:                  {id:'xdKm8PSX438', canal:'E3 Rehab', dur:'0:14'},
+  box_squat:            {id:'GQySEug39j8', canal:'Grupo Asisa', dur:'0:12'}
+};
+// Qué video va con cada ejercicio (por su nombre exacto en los datos)
+const VIDEO_DE = {
+  'Círculos de brazos (hacia adelante)':'circulos_brazos', 'Círculos de brazos (hacia atrás)':'circulos_brazos', 'Círculos de brazos':'circulos_brazos',
+  'Rotación interna y externa de hombro':'rotacion_hombro', 'Apertura de pecho (brazos atrás)':'apertura_pecho', 'Dislocaciones con banda o palo':'dislocaciones',
+  'Flexiones de rodilla (push-ups modificados)':'pushup_rodillas', 'Push-ups de rodilla':'pushup_rodillas', 'Face pulls con banda liviana':'face_pull',
+  'Cat-Cow (gato-vaca)':'cat_cow', 'Cat-Cow':'cat_cow', 'Bird-Dog':'bird_dog', 'Rotación torácica sentado':'rotacion_toracica',
+  'Círculos de muñeca':'circulos_muneca', 'Círculos de muñeca progresivos':'circulos_muneca', 'Flexión-extensión de codo':'movilidad_codo', 'Círculos y movilidad de codo / muñeca':'movilidad_codo',
+  'Jalones con banda liviana':'jalon_banda', 'Remo con banda liviana':'remo_banda', 'Curls con banda liviana o sin peso':'curl_banda', 'Superman / extensión de espalda en suelo':'superman',
+  'Hip circles (círculos de cadera)':'hip_circles', 'Hip circles':'hip_circles', 'Sentadilla profunda con pausa (sin peso)':'sentadilla_profunda', 'Sentadilla profunda con pausa':'sentadilla_profunda',
+  'Lunges laterales':'lunge_lateral', 'Rotación de tobillo':'rotacion_tobillo', 'Puente de glúteo (glute bridge)':'glute_bridge', 'Glute bridge isométrico':'glute_bridge', 'Glute bridge / Hip thrust':'glute_bridge',
+  'Sentadilla con peso corporal rápida':'sentadilla_libre', 'Sentadillas con peso corporal':'sentadilla_libre', 'Peso muerto rumano sin peso':'rdl', 'World Greatest Stretch':'wgs',
+  'Rotación externa con banda liviana':'rotacion_externa_banda', 'Círculos pequeños de hombro con brazo caído (pendular)':'pendular', 'Estiramiento del deltoides posterior (cross-body)':'cross_body',
+  'Decúbito prono con rotación externa (Y-T-W)':'ytw', 'Curl excéntrico de muñeca (epicondilitis lateral)':'excentrico_codo', 'Extensión de muñeca con mancuerna (excéntrico)':'excentrico_muneca',
+  'Curl de bíceps con agarre neutro (martillo)':'curl_martillo', 'Dominadas con agarre neutro y volumen reducido':'dominada_neutra', 'Flexión-extensión isométrica del codo':'isometrico_codo',
+  'Push-ups con puños cerrados':'pushup_punos', 'Vendaje funcional / muñequeras de apoyo':'vendaje_muneca', 'Dead bug':'dead_bug', 'Terminal Knee Extension (TKE) con banda':'tke',
+  'Sentadilla con caja y rango reducido':'box_squat'
+};
+const CALC_DE = new Set(['Series de entrada al ejercicio principal','Press con barra vacía o mancuernas livianas']);
+const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
+const SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>';
+function ytThumb(id, q){ return `https://i.ytimg.com/vi/${id}/${q||'mqdefault'}.jpg`; }
+function vchip(key, nombre){
+  const v=VIDEOS[key]; if(!v) return '';
+  return `<button class="vchip" data-v="${key}" data-n="${escapeHtml(nombre)}" onclick="openVideo(this.dataset.v,this.dataset.n)" aria-label="Ver video: ${escapeHtml(nombre)}">
+    <span class="vchip-img"><img src="${ytThumb(v.id)}" alt="" loading="lazy" onerror="this.remove()"><i>${PLAY_SVG}</i></span>
+    <span class="vchip-txt"><b>Ver cómo se hace</b><small>${v.dur} · ${escapeHtml(v.canal)}</small></span>
+  </button>`;
+}
+function calcChip(){
+  return `<button class="vchip calc" onclick="goCalc()"><span class="vchip-img">🧮</span><span class="vchip-txt"><b>Calcula tus pesos</b><small>Series de aproximación con discos por lado</small></span></button>`;
+}
+
+const vid = {open:false};
+function openVideo(key, nombre, nota){
+  const v=VIDEOS[key]; if(!v) return;
+  haptic(8);
+  const el=document.getElementById('vid');
+  document.getElementById('vid-title').textContent = nombre || '';
+  document.getElementById('vid-frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0&loop=1&playlist=${v.id}" title="${escapeHtml(nombre||'Video del ejercicio')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  document.getElementById('vid-canal').textContent = 'Video de '+v.canal+' · '+v.dur;
+  document.getElementById('vid-yt').href = 'https://www.youtube.com/watch?v='+v.id;
+  const tip=document.getElementById('vid-tip'); tip.hidden=!nota; tip.textContent=nota||'';
+  vid.open=true; el.hidden=false;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+  if(!go.open) document.body.style.overflow='hidden';
+  try{ history.pushState({slabVid:1}, ''); }catch(e){}
+}
+function vidShut(){
+  if(!vid.open) return;
+  vid.open=false;
+  const el=document.getElementById('vid'); el.classList.remove('show');
+  document.getElementById('vid-frame').innerHTML=''; // corta el video
+  if(!go.open) document.body.style.overflow='';
+  setTimeout(()=>{ if(!vid.open) el.hidden=true; }, 280);
+}
+function closeVideo(){ if(history.state && history.state.slabVid) history.back(); else vidShut(); }
+document.addEventListener('keydown', e=>{
+  if(!vid.open) return;
+  if(e.key==='Escape') closeVideo();
+  if(['Escape',' ','ArrowLeft','ArrowRight'].includes(e.key)) e.stopImmediatePropagation();
+}, true);
+
+// ═══════ CALCULADORA DE SERIES DE APROXIMACIÓN ═══════
+const calc = Object.assign({peso:60, equipo:'barra'}, lsGet('slab_calc', {}));
+if(!(calc.peso>=0 && calc.peso<=500)) calc.peso=60;
+if(!['barra','mancuerna'].includes(calc.equipo)) calc.equipo='barra';
+const PLATES=[25,20,15,10,5,2.5,1.25];
+function round25(x){ return Math.round(x/2.5)*2.5; }
+function fmtKg(x){ return String(Math.round(x*100)/100).replace('.',','); }
+function platesPerSide(total){
+  let side=(total-20)/2; if(side<=0.001) return 'Barra sola (20 kg)';
+  const out=[]; for(const pl of PLATES){ while(side>=pl-1e-6){ out.push(pl); side-=pl; } }
+  if(side>0.01) return '';
+  return 'Por lado: '+out.map(fmtKg).join(' + ');
+}
+function rampSets(){
+  const W=calc.peso; const barra=calc.equipo==='barra'; const rows=[];
+  if(barra && W>=40) rows.push({pct:'Barra', kg:20, reps:'10', rest:'sigue directo'});
+  [[0.5,'10','descansa 1 min'],[0.7,'5','descansa 1-2 min'],[0.85,'2-3','descansa 2 min']].forEach(([f,r,rest])=>{
+    let kg=round25(W*f); if(barra && kg<20) kg=20;
+    if(kg>=W || kg<=0) return;
+    if(rows.length && kg<=rows[rows.length-1].kg) return;
+    rows.push({pct:Math.round(f*100)+'%', kg, reps:r, rest});
+  });
+  rows.push({pct:'Trabajo', kg:W, work:true});
+  return rows;
+}
+function renderCalc(){
+  const i=calc.equipo==='barra'?0:1;
+  document.getElementById('calc-wrap').innerHTML = `<div class="calc" id="calc">
+    <div class="calc-h"><span class="calc-ico">🧮</span><div><div class="calc-t">Series de aproximación</div><div class="calc-s">Para tu primer ejercicio pesado. Escribe el peso que vas a usar y te digo cómo llegar a él.</div></div></div>
+    <div class="calc-label">Peso de trabajo</div>
+    <div class="calc-in">
+      <button class="calc-step" onclick="calcStep(-2.5)" aria-label="Bajar 2,5 kg">−</button>
+      <div class="calc-field"><input id="calc-kg" type="number" inputmode="decimal" min="0" max="500" step="2.5" value="${calc.peso}" oninput="calcInput(this.value)" aria-label="Peso de trabajo en kilos"><span>kg</span></div>
+      <button class="calc-step" onclick="calcStep(2.5)" aria-label="Subir 2,5 kg">+</button>
+    </div>
+    <div class="calc-label">Con qué</div>
+    <div class="seg two" id="seg-equipo"><span class="seg-pill" style="transform:translateX(${i*100}%)"></span>
+      <button class="${i===0?'on':''}" onclick="calcEquipo('barra')">Barra (20 kg)</button>
+      <button class="${i===1?'on':''}" onclick="calcEquipo('mancuerna')">Mancuernas o máquina</button>
+    </div>
+    <div class="ramp" id="ramp"></div>
+    <div class="calc-note">Las series de entrada activan, no cansan: descansa lo justo. Si el peso de trabajo se siente muy pesado ese día, bájalo.</div>
+  </div>`;
+  renderRamp();
+}
+function renderRamp(){
+  const el=document.getElementById('ramp'); if(!el) return;
+  if(!(calc.peso>0)){ el.innerHTML='<div class="calc-note">Escribe un peso para ver tus series.</div>'; return; }
+  const barra=calc.equipo==='barra';
+  el.innerHTML = rampSets().map((r,n)=>`<div class="ramp-row${r.work?' work':''}" style="animation-delay:${n*40}ms">
+    <span class="ramp-pct">${r.pct}</span>
+    <span><span class="ramp-kg">${fmtKg(r.kg)}<small>kg${barra?'':' c/u'}</small></span>${barra?`<span class="ramp-plates">${platesPerSide(r.kg)}</span>`:''}</span>
+    <span class="ramp-reps">${r.work?'Tus series':'× '+r.reps}<small>${r.work?'¡a entrenar!':r.rest}</small></span>
+  </div>`).join('');
+}
+function calcSave(){ lsSet('slab_calc', {peso:calc.peso, equipo:calc.equipo}); }
+function calcInput(v){
+  const n=parseFloat(String(v).replace(',','.'));
+  calc.peso = (n>0 && n<=500) ? n : 0;
+  if(calc.peso) calcSave();
+  renderRamp();
+}
+function calcStep(d){
+  calc.peso=Math.min(500, Math.max(0, round25((calc.peso||0)+d)));
+  document.getElementById('calc-kg').value=calc.peso; calcSave(); haptic(6); renderRamp();
+}
+function calcEquipo(e){
+  if(calc.equipo===e) return; calc.equipo=e; calcSave(); haptic(); renderCalc();
+}
+function goCalc(){
+  if(view!=='calentamiento') show('calentamiento');
+  setTimeout(()=>{
+    scrollToEl('calc', 70);
+    const c=document.getElementById('calc'); if(c){ c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'), 1600); }
+  }, 60);
+}
+
+// ═══════ SEGUIMIENTO DEL DOLOR ═══════
+function painAll(){ const d=lsGet('slab_dolor', {}); return (d && typeof d==='object' && !Array.isArray(d))?d:{}; }
+function painList(z){ return (painAll()[z]||[]).filter(e=>e && typeof e.v==='number' && e.t).sort((a,b)=>a.t-b.t); }
+function painColor(v){ return v<=2?'#7DC497':v<=5?'#E5A53A':'#E07A73'; }
+function painBg(v){ return v<=2?'rgba(90,158,114,0.14)':v<=5?'rgba(200,136,26,0.14)':'rgba(192,81,74,0.14)'; }
+function savePain(z, v){
+  const all=painAll(); const list=(all[z]||[]).filter(e=>e && e.t && dayKey(e.t)!==todayKey());
+  list.push({t:Date.now(), v, fase:les.fases[z]||null});
+  list.sort((a,b)=>a.t-b.t); if(list.length>60) list.splice(0, list.length-60);
+  all[z]=list; lsSet('slab_dolor', all);
+}
+function painMsg(v){
+  if(v<=2) return `<b>Zona segura (${v}/10).</b> Vas bien: puedes mantener o subir un poco la carga la próxima vez.`;
+  if(v<=5) return `<b>Aceptable (${v}/10).</b> Mantén la carga si mañana en la mañana la molestia no aumenta. Si aumenta, baja un poco.`;
+  return `<b>Demasiado (${v}/10).</b> Baja la carga o vuelve a la fase anterior. Si sigue alto varios días, consulta a un profesional.`;
+}
+function painScale(sel, fn){
+  return Array.from({length:11},(_,v)=>`<button class="${sel===v?'on':''}" style="--pc:${painColor(v)};--pc-bg:${painBg(v)}" onclick="${fn}(${v})" aria-label="Molestia ${v} de 10" aria-pressed="${sel===v}">${v}</button>`).join('');
+}
+function fechaCorta(t){ return new Date(t).toLocaleDateString('es-CL',{day:'numeric',month:'short'}).replace('.',''); }
+function painChart(list){
+  const pts=list.slice(-14); const W=300,H=100,pl=20,pr=8,pt=6,pb=20;
+  const x=i=> pts.length===1 ? (pl+W-pr)/2 : pl + i*(W-pl-pr)/(pts.length-1);
+  const y=v=> pt + (10-v)*(H-pt-pb)/10;
+  const band=(a,b,c)=>`<rect x="${pl}" y="${y(b).toFixed(1)}" width="${W-pl-pr}" height="${(y(a)-y(b)).toFixed(1)}" fill="${c}"/>`;
+  const line=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+  const a=pts[0], b=pts[pts.length-1];
+  const dias=Math.max(1, Math.round((new Date(dayKey(b.t))-new Date(dayKey(a.t)))/86400000));
+  const diff=b.v-a.v;
+  const trend = diff<0 ? `Bajó ${-diff} punto${diff===-1?'':'s'} en ${dias} día${dias===1?'':'s'} 👏`
+              : diff>0 ? `Subió ${diff} punto${diff===1?'':'s'}: revisa la carga` : `Estable en ${b.v}/10`;
+  return `<div class="pain-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de tu molestia">
+      ${band(5.5,10,'rgba(192,81,74,0.09)')}${band(2.5,5.5,'rgba(200,136,26,0.08)')}${band(0,2.5,'rgba(90,158,114,0.09)')}
+      <g font-size="9" fill="#77736C" font-family="Outfit,sans-serif" text-anchor="end"><text x="${pl-5}" y="${y(10)+3}">10</text><text x="${pl-5}" y="${y(5)+3}">5</text><text x="${pl-5}" y="${y(0)+3}">0</text></g>
+      <polyline points="${line}" fill="none" stroke="#C9A96E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${pts.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4.2" fill="${painColor(p.v)}" stroke="#141414" stroke-width="1.5"/>`).join('')}
+      <g font-size="9" fill="#77736C" font-family="Outfit,sans-serif"><text x="${pl}" y="${H-4}">${fechaCorta(a.t)}</text><text x="${W-pr}" y="${H-4}" text-anchor="end">${fechaCorta(b.t)}</text></g>
+    </svg>
+    <div class="pain-trend"><span>${pts.length} registros</span><b style="color:${diff<0?'#7DC497':diff>0?'#E07A73':'var(--text2)'}">${trend}</b></div>
+  </div>`;
+}
+function renderPain(anim){
+  const el=document.getElementById('zone-pain'); if(!el) return;
+  const l=lesActual(); const list=painList(l.id); const hoy=list.find(e=>dayKey(e.t)===todayKey());
+  el.innerHTML = `
+    <div class="step-head"><span class="step-n">3</span><span class="step-t">Tu seguimiento</span><span class="step-s">${list.length?list.length+' registro'+(list.length>1?'s':''):''}</span></div>
+    <div class="pain">
+      <div class="pain-q">${hoy?'Tu molestia de hoy (toca para cambiarla)':'¿Cuánto te molesta hoy?'}</div>
+      <div class="pain-scale">${painScale(hoy?hoy.v:null,'pickPain')}</div>
+      <div class="pain-legend"><span>0 · nada</span><span>5 · moderada</span><span>10 · máxima</span></div>
+      ${hoy?`<div class="pain-msg${anim?' swap':''}" style="--pc:${painColor(hoy.v)}">${painMsg(hoy.v)}</div>`:''}
+      ${list.length>=2?painChart(list):`<div class="calc-note">Anótala 2 o 3 veces por semana, idealmente después de tu rutina. Así ves en un gráfico si vas mejorando.</div>`}
+      ${list.length?`<button class="pain-share" onclick="sharePain()">${SHARE_SVG} Enviar mi avance a mi coach</button>`:''}
+    </div>`;
+}
+function pickPain(v){ savePain(les.zona, v); haptic(12); renderPain(true); }
+function sharePain(){
+  const l=lesActual(); const list=painList(l.id); if(!list.length) return;
+  const f=lesFase(); const fl=f?(l.fases.find(x=>x.id===f)||{}).label:'';
+  const rut=histEntries().filter(e=>e.tipo==='rehab' && e.zona===l.id && Date.now()-e.id<14*86400000).length;
+  const ult=list.slice(-6).map(e=>`${fechaCorta(e.t)}: ${e.v}/10`).join(' · ');
+  const txt=`Hola Renzo, te paso mi avance de ${l.zona.toLowerCase()}${fl?' (fase '+fl.toLowerCase()+')':''}.\nMolestia: ${ult}\nRutinas de recuperación en las últimas 2 semanas: ${rut}`;
+  if(navigator.share){ navigator.share({text:txt}).catch(()=>{}); }
+  else window.open('https://wa.me/?text='+encodeURIComponent(txt), '_blank', 'noopener');
+}
+
 // ═══════ ESTADO ═══════
 const sel = Object.assign({musculo:'pecho_hombro', nivel:'principiante', zonas:[]}, lsGet('slab_sel', {}));
 if(!WARMUP_DATA[sel.musculo]) sel.musculo='pecho_hombro';
@@ -1135,7 +1489,7 @@ function buildTimerQueue(){
   timerQueue = [];
   data.fases.forEach(fase=>fase.pasos.forEach(paso=>{
     const p = parseTiempo(paso.tiempo);
-    timerQueue.push({nombre:paso.nombre, detalle:paso.detalle, fase:fase.titulo, icono:fase.icono, label:paso.tiempo, tipo:p.tipo, secs:p.secs, lados:p.lados});
+    timerQueue.push({nombre:paso.nombre, detalle:paso.detalle, fase:fase.titulo, icono:fase.icono, label:paso.tiempo, tipo:p.tipo, secs:p.secs, lados:p.lados, video:VIDEO_DE[paso.nombre]||null});
   }));
 }
 
@@ -1232,14 +1586,18 @@ function renderProto(anim){
   const fases = d.fases.map(f=>`<div class="phase">
       <div class="phase-node">${f.icono}</div>
       <div class="phase-h"><div class="phase-t">${f.titulo}</div><div class="phase-s">${f.subtitulo} · ${f.duracion}</div></div>
-      <div class="items">${f.pasos.map(p=>{ const i=idx++; return `<button class="item${p.highlight?' key':''}${done.includes(i)?' done':''}" data-i="${i}" style="--i:${i}" onclick="toggleCheck(${i})" aria-label="Marcar ${escapeHtml(p.nombre)}">
+      <div class="items">${f.pasos.map(p=>{ const i=idx++; const extra = VIDEO_DE[p.nombre] ? vchip(VIDEO_DE[p.nombre], p.nombre) : CALC_DE.has(p.nombre) ? calcChip() : '';
+          return `<div class="item${p.highlight?' key':''}${done.includes(i)?' done':''}" data-i="${i}" style="--i:${i}">
+          <button class="item-tap" onclick="toggleCheck(${i})" aria-label="Marcar ${escapeHtml(p.nombre)}">
           <span class="item-check">${ICON.check}</span>
           <span class="item-body">
             <span class="item-top"><span class="item-name">${p.nombre}</span><span class="item-time">${p.tiempo}</span></span>
             <span class="item-detail">${p.detalle}</span>
             ${p.highlight?`<span class="item-key">★ ${sel.nivel==='principiante'?'Prioritario para principiantes':'Paso clave'}</span>`:''}
           </span>
-        </button>`; }).join('')}</div>
+          </button>
+          ${extra}
+        </div>`; }).join('')}</div>
     </div>`).join('');
   document.getElementById('proto').innerHTML = `<div class="proto${anim?' swap':''}">
     <div class="proto-head">
@@ -1335,6 +1693,7 @@ function renderZone(anim){
       <div id="fase-info"></div>
     </div>
     <div class="block" id="zone-rx"></div>
+    <div class="block" id="zone-pain"></div>
     <div class="block" id="zone-avoid"></div>
     <div class="consejo"><b>💡 Consejo SLAB</b>${l.consejo}</div>
     <p class="disclaimer">Esta guía orienta, no reemplaza una evaluación. Si el dolor es fuerte, va en aumento o aparece hormigueo, consulta a un profesional.</p>
@@ -1378,14 +1737,16 @@ function renderFaseParts(anim){
       :`<div class="empty-note">No hay ejercicios específicos para esta fase.<br>Prioriza reposo relativo y consulta un profesional.</div>`}`;
   const ev = l.evitar.filter(e=>!f||e.fase==='todas'||e.fase===f);
   document.getElementById('zone-avoid').innerHTML = `
-    <div class="step-head"><span class="step-n">3</span><span class="step-t">Qué evitar</span></div>
+    <div class="step-head"><span class="step-n">4</span><span class="step-t">Qué evitar</span></div>
     <div class="avoid">${ev.map(e=>`<div><i>✕</i><span>${e.texto}</span></div>`).join('')}</div>`;
+  renderPain();
 }
 function rxCard(l, e, n){
   const key=l.id+'-'+e.k; const open=les.open.has(key);
+  const vk=VIDEO_DE[e.nombre]; const v=VIDEOS[vk];
   return `<div class="rx${open?' open':''}" id="rx-${key}" style="--i:${n}">
     <button class="rx-head" onclick="toggleRx('${key}')" aria-expanded="${open}">
-      <span class="rx-n">${n+1}</span>
+      ${v?`<span class="rx-thumb"><img src="${ytThumb(v.id)}" alt="" loading="lazy" onerror="this.remove()"><b>${n+1}</b><i>${PLAY_SVG}</i></span>`:`<span class="rx-n">${n+1}</span>`}
       <span class="rx-main">
         <span class="rx-name">${e.nombre}</span>
         <span class="rx-series">${e.series}</span>
@@ -1394,6 +1755,7 @@ function rxCard(l, e, n){
       <span class="rx-chev">${ICON.chev}</span>
     </button>
     <div class="rx-body"><div><div class="rx-inner">
+      ${v?`<button class="lite" data-v="${vk}" data-n="${escapeHtml(e.nombre)}" onclick="openVideo(this.dataset.v,this.dataset.n)" aria-label="Ver video: ${escapeHtml(e.nombre)}"><img src="${ytThumb(v.id,'hqdefault')}" alt="" loading="lazy" onerror="this.remove()"><span class="lite-play">${PLAY_SVG}</span><span class="lite-meta">Ver cómo se hace · ${v.dur} · ${escapeHtml(v.canal)}</span></button>`:''}
       ${e.imagen?`<img class="rx-img" src="${e.imagen}" alt="${escapeHtml(e.nombre)}" loading="lazy" onerror="this.remove()">`:''}
       <div class="kvs">
         <div class="kv"><span>Series</span><b>${e.series}</b></div>
@@ -1417,10 +1779,10 @@ function openRehab(){
   const fl=l.fases.find(x=>x.id===f).label;
   const items=l.ejercicios.filter(e=>e.cuando.includes(f)).map(e=>({
     nombre:e.nombre, detalle:e.detalle, extra:'Tempo '+e.tempo, fase:'Recuperación · '+l.zona, icono:'🩹',
-    label:e.series, tipo:'reps', secs:0, lados:1
+    label:e.series, tipo:'reps', secs:0, lados:1, video:VIDEO_DE[e.nombre]||null
   }));
   goOpen(0, {
-    tipo:'rehab', emoji:'🩹', eyebrow:'Recuperación · fase '+fl.toLowerCase(), titulo:l.zona, items,
+    tipo:'rehab', zona:l.id, emoji:'🩹', eyebrow:'Recuperación · fase '+fl.toLowerCase(), titulo:l.zona, items,
     stats:[[items.length,'Ejercicios'],[fl,'Fase']],
     alertas:[{tipo:'info', texto:'Sin dolor durante la ejecución: si aparece el dolor exacto de la lesión, detente y pasa al siguiente.'}],
     hint:'Haz las series de cada ejercicio a tu ritmo y toca <b style="color:var(--text2)">Hecho</b> al terminar.',
@@ -1522,7 +1884,7 @@ function renderFaq(){
     const open = faq.open.has(x.i) || !!q;
     return `<div class="faq${open?' open':''}" id="faq-${x.i}" style="--i:${n}">
       <button class="faq-q" onclick="toggleFaq(${x.i})" aria-expanded="${open}"><span>${hl(x.q)}</span><i class="faq-plus">+</i></button>
-      <div class="faq-a"><div><span class="faq-tag ${x.tag==='lesion'?'lesion':'base'}">${x.tag==='lesion'?'🩹 Lesión':'⭐ Base'}</span><p>${hl(x.a)}</p></div></div>
+      <div class="faq-a"><div><span class="faq-tag ${x.tag==='lesion'?'lesion':'base'}">${x.tag==='lesion'?'🩹 Lesión':'⭐ Base'}</span><p>${hl(x.a)}</p>${/series de entrada/i.test(x.q)?`<button class="faq-cta" onclick="goCalc()">🧮 Calcula tus series de entrada</button>`:''}</div></div>
     </div>`; }).join('')
     : `<div class="empty-note">No encontré preguntas con “${escapeHtml(faq.q)}”.<br>Prueba con otra palabra.</div>`;
 }
@@ -1551,7 +1913,7 @@ function show(v, noScroll){
   document.querySelectorAll('.tab').forEach(t=>{ const on=t.dataset.v===v; t.classList.toggle('on',on); if(on) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
   document.getElementById('tab-pill').style.transform = `translateX(${VIEWS.indexOf(v)*100}%)`;
   document.getElementById('top-title').textContent = VIEW_T[v];
-  if(!(history.state && history.state.slabGo)) try{ history.replaceState(null,'','#'+v); }catch(e){}
+  if(!(history.state && (history.state.slabGo || history.state.slabVid))) try{ history.replaceState(null,'','#'+v); }catch(e){}
   if(v==='historial') renderHist();
   if(changed && !noScroll) window.scrollTo(0,0);
   if(v==='calentamiento') watchCta(); // vuelve a medir el botón al mostrar la sección
@@ -1623,6 +1985,7 @@ function goShut(){
   document.body.style.overflow = '';
   setTimeout(()=>{ if(!go.open){ el.hidden = true; document.getElementById('go-body').innerHTML=''; } }, 300);
   if(terminado && go.plan && go.plan.tipo==='calentamiento') renderProto();
+  if(go.plan && go.plan.tipo==='rehab') renderPain();
   if(view==='historial') renderHist();
   updateFab();
 }
@@ -1630,7 +1993,7 @@ function goClose(){
   if(history.state && history.state.slabGo) history.back(); // el popstate cierra
   else goShut();
 }
-window.addEventListener('popstate', ()=>{ if(go.open) goShut(); });
+window.addEventListener('popstate', ()=>{ if(vid.open){ vidShut(); return; } if(go.open) goShut(); });
 document.addEventListener('keydown', e=>{
   if(!go.open) return;
   if(e.key==='Escape') goClose();
@@ -1740,6 +2103,7 @@ function goStep(i, autostart){
     </div>
     <div class="go-detail">${s.detalle}</div>
     ${s.extra?`<div class="go-extra">${s.extra}</div>`:''}
+    ${s.video&&VIDEOS[s.video]?`<button class="go-vid" onclick="goVideo()"><img src="${ytThumb(VIDEOS[s.video].id)}" alt="" onerror="this.remove()">Ver cómo se hace</button>`:''}
     <div class="go-ctrl">
       <button class="go-round" onclick="goPrev()" aria-label="Ejercicio anterior" ${i===0?'disabled':''}>${GO_ICONS.prev}</button>
       <button class="go-main" id="go-main" onclick="goMain()"></button>
@@ -1764,6 +2128,22 @@ function goMain(){
   goMainBtn(); goPaint();
 }
 function goPrev(){ if(go.idx>0) goGo(go.idx-1); }
+function goVideo(){
+  const s=go.items[go.idx]; if(!s || !s.video) return;
+  let nota='';
+  if(go.state==='step' && go.running){
+    go.remain=Math.max(0, go.endAt-Date.now()); go.running=false; goMainBtn(); goPaint();
+    nota='⏸ Pausé el tiempo. Cuando vuelvas, toca «Seguir».';
+  }
+  openVideo(s.video, s.nombre, nota);
+}
+function goPain(v){
+  if(!go.plan || !go.plan.zona) return;
+  savePain(go.plan.zona, v); haptic(12);
+  const box=document.getElementById('go-pain'); if(!box) return;
+  box.querySelector('.pain-scale').innerHTML = painScale(v,'goPain');
+  box.querySelector('.go-pain-msg').innerHTML = `<div class="pain-msg" style="--pc:${painColor(v)}">${painMsg(v)}</div>`;
+}
 function goNext(){ goAdvance(); }
 function goAdvance(){
   if(go.idx >= go.items.length-1) goFinish();
@@ -1829,6 +2209,7 @@ function goFinish(){
       <div><b>${go.items.length}</b><span>Ejercicios</span></div>
     </div>
     <div class="go-saved">${guardado?'✓ Guardado en tu historial':'✓ Ya estaba en tu historial'}</div>
+    ${p.zona?`<div class="go-pain" id="go-pain"><div class="pain-q">¿Cuánto te molestó hoy?</div><div class="pain-scale">${painScale(null,'goPain')}</div><div class="pain-legend"><span>0 · nada</span><span>10 · máxima</span></div><div class="go-pain-msg"></div></div>`:''}
     <button class="go-main wide" onclick="goClose()">${p.doneBtn}</button>
     <button class="go-link" onclick="goClose();setTimeout(()=>show('historial'),350)">Ver mi historial</button>`);
   goBeep(784,0.14); goBeep(988,0.14,0.14); goBeep(1318,0.32,0.28); goVibrate([80,50,80,50,160]);
@@ -1864,11 +2245,12 @@ function goConfetti(){
 
 // ═══════ INICIO ═══════
 renderCalentamiento();
+renderCalc();
 renderLesiones();
 renderFaqChips();
 renderFaq();
 (function(){
-  if(history.state && history.state.slabGo) try{ history.replaceState(null,''); }catch(e){} // recarga con la pantalla completa abierta
+  if(history.state && (history.state.slabGo || history.state.slabVid)) try{ history.replaceState(null,''); }catch(e){} // recarga con una pantalla abierta
   const h=location.hash.slice(1).split('/');
   if(h[0]==='lesiones' && h[1] && LESION_DATA.some(l=>l.id===h[1])){ les.zona=h[1]; renderLesiones(); }
   show(VIEWS.includes(h[0])?h[0]:'calentamiento', true);
